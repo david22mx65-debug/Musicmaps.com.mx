@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { AppSettings, Language, Zone, MusicTrack } from '../types';
 import { X, Palette, Globe, User, ChevronRight, Volume2, Image as ImageIcon, Edit3, VolumeX, Volume1, MapPin, Trash2, Music } from 'lucide-react';
@@ -169,7 +170,21 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
     </button>
   );
 
-  const colors = ['#1DB954', '#FF0000', '#3D5AFE', '#FF4081', '#FFD600', '#00E5FF', '#76FF03', '#D500F9'];
+  // Expanded color palette
+  const colors = [
+    // Neons/Spotify Style
+    '#1DB954', '#1ed760', '#76FF03', '#00E5FF', 
+    // Reds/Pinks
+    '#FF0000', '#FF4081', '#E91E63', '#FF5252',
+    // Blues/Purples
+    '#3D5AFE', '#2979FF', '#D500F9', '#6200EA',
+    // Yellows/Oranges
+    '#FFD600', '#FFC107', '#FF9100', '#FF6D00',
+    // Earthy/Elegant
+    '#A1887F', '#8D6E63', '#795548', '#5D4037',
+    // Cold/Grayish
+    '#607D8B', '#455A64', '#CFD8DC', '#FFFFFF'
+  ];
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-300">
@@ -276,9 +291,14 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
           {activeTab === 'appearance' && (
             <div className="bg-[#282828] p-6 rounded-3xl">
               <label className="text-xs font-black uppercase text-[#B3B3B3] block mb-4">{t.accentColor}</label>
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-4 gap-3 max-h-[300px] overflow-y-auto p-1 custom-scrollbar">
                 {colors.map(c => (
-                  <button key={c} onClick={() => onUpdate({ ...settings, primaryColor: c })} className={`w-10 h-10 rounded-full border-4 ${settings.primaryColor === c ? 'border-white' : 'border-transparent'}`} style={{ backgroundColor: c }} />
+                  <button 
+                    key={c} 
+                    onClick={() => onUpdate({ ...settings, primaryColor: c })} 
+                    className={`w-full aspect-square rounded-2xl border-4 transition-transform active:scale-90 ${settings.primaryColor === c ? 'border-white scale-110 shadow-lg' : 'border-transparent shadow-sm'}`} 
+                    style={{ backgroundColor: c }} 
+                  />
                 ))}
               </div>
             </div>
